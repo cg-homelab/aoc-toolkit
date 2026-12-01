@@ -3,9 +3,10 @@ module Day__DAY__.Program
 open System
 open System.IO
 
-// No printf/printfn/sprintf here: FSharp.Core's printf machinery is
-// reflection-based and not Native AOT friendly. Use `string` and
-// Console.WriteLine instead.
+// No printf/printfn/sprintf/failwithf here: FSharp.Core's printf machinery is
+// reflection-based and not Native AOT friendly. Use F# 11's `print`/`printn`,
+// plain `$"..."` interpolation or `string` instead. stderr goes through
+// Console.Error.
 [<EntryPoint>]
 let main argv =
     match argv with
@@ -17,7 +18,7 @@ let main argv =
         else
             let input = File.ReadAllText "input.txt"
             let answer = if part = "1" then Part1.solve input else Part2.solve input
-            Console.WriteLine answer
+            printn answer
             0
     | _ ->
         Console.Error.WriteLine "usage: __NAME__ <1|2>"

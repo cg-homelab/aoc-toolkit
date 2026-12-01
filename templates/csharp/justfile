@@ -1,4 +1,4 @@
-# __NAME__ (.NET 10; bench uses a Native AOT publish)
+# __NAME__ (.NET 11; bench uses a Native AOT publish)
 
 solution := "./out/__NAME__"
 toolkit := env("AOC_TOOLKIT", "../../toolkit")
